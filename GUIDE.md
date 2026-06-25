@@ -58,6 +58,32 @@ Sau đó chạy migration:
 npm run prisma:migrate
 ```
 
+### 4. Dùng database có sẵn (Prisma db pull)
+
+Nếu database PostgreSQL đã tồn tại (ví dụ: do team khác tạo, hoặc legacy system), **không cần viết schema tay** — để Prisma tự đọc cấu trúc từ database:
+
+**Bước 1: Đảm bảo `DATABASE_URL` đã trỏ đúng database**
+
+```env
+DATABASE_URL=postgresql://user:password@localhost:5432/mydb
+```
+
+**Bước 2: Chạy `db pull`**
+
+```bash
+npx prisma db pull
+```
+
+Lệnh này kết nối vào database, đọc toàn bộ bảng/cột/quan hệ và **ghi đè `prisma/schema.prisma`** với cấu trúc hiện có.
+
+**Bước 3: Generate Prisma Client**
+
+```bash
+npm run prisma:generate
+```
+
+> **Lưu ý:** `db pull` chỉ đồng bộ schema vào Prisma, không tạo migration file. Nếu sau này muốn quản lý thay đổi qua migration, chạy `npx prisma migrate diff` hoặc chuyển sang workflow `migrate dev` từ trạng thái baseline.
+
 ---
 
 ## Cấu trúc thư mục
